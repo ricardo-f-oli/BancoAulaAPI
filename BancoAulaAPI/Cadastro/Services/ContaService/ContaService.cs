@@ -17,7 +17,7 @@ public class ContaService : IContaService
     }
     public async Task<ContaDetalheDto> ObterAsync(int id)
     {
-        var conta = await _contaRepository.ObterAsync(id) ?? throw new KeyNotFoundException($"Conta com id {id} não encontrada.") /*To do criar middleware e tratar*/;
+        var conta = await _contaRepository.ObterDetalheAsync(id) ?? throw new KeyNotFoundException($"Conta com id {id} não encontrada.") /*To do criar middleware e tratar*/;
         return conta.toDetalhe();
     }
 
@@ -47,7 +47,7 @@ public class ContaService : IContaService
 
     public async Task<bool> EncerrarContaAsync(int id)
     {
-        var conta = await _contaRepository.ObterAsync(id);
+        var conta = await _contaRepository.ObterPorIdAsync(id);
         // To do: Criar middleware e tratar exceção
         if (conta == null)
         {
@@ -55,6 +55,6 @@ public class ContaService : IContaService
         }
         conta.Encerrar();
         await _contaRepository.AtualizarAsync(conta);
-        return conta;
+        return true;
     }
 }
