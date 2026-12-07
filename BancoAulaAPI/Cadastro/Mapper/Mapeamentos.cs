@@ -1,13 +1,15 @@
-using BancoAulaAPI.Cadastro.DTOs.ContaDtos;
-using BancoAulaAPI.Cadastro.Models;
 
 public static class Mapeamentos
 {
-    public static ContaResponseDto toResponse(this Conta c)
-        => new(c.Id, c.Tipo, c.Numero, c.Saldo, c.Ativa, c.ClienteId, c.AgenciaId);
+    public static ContaResponseDto ToResponse(this Conta c)
+        => new(c.Id, c.Numero, c.Tipo, c.Saldo, c.Ativa, c.ClienteId, c.AgenciaId);
 
-    public static ContaDetalheDto toDetalhe(this Conta c)
-        => new(c.Id, c.Tipo, c.Numero, c.Saldo, c.Ativa);
+    public static ContaDetalheDto ToDetalhe(this Conta c)
+        => new(c.Id, c.Numero, c.Tipo, c.Saldo, c.Ativa, c.Cliente.ToResponse(), c.Agencia.ToResponse());
+    public static ClienteResponseDto ToResponse(this Cliente c)
+        => new(c.Id, c.Nome, c.Cpf, c.Email, c.Cidade);
+    public static AgenciaResponseDto ToResponse(this Agencia a)
+        => new(a.Id, a.Nome, a.Cidade);
 
     //cliente response dto e agencia response dto
 }
