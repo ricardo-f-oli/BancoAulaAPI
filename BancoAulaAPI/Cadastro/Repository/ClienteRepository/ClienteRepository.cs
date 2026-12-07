@@ -11,7 +11,7 @@ public class ClienteRepository : IClienteRepository
 
     public Task<List<Cliente>> ListarAsync()
         => _context.Set<Cliente>().AsNoTracking().ToListAsync();
-    public Task<Cliente?> OperPorIdAsync(int id)
+    public Task<Cliente?> ObterPorIdAsync(int id)
         => _context.Set<Cliente>().FirstOrDefaultAsync(c => c.Id == id);
     public Task<bool> CpfExisteAsync(string cpf, int? ignorarId = null)
         => _context.Set<Cliente>().AnyAsync(c => c.Cpf == cpf && (!ignorarId.HasValue || c.Id != ignorarId.Value));
