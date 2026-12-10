@@ -19,7 +19,7 @@ public abstract class Conta
     public Cliente? Cliente {get; set;}
     public int AgenciaId {get; set;}
     public Agencia? Agencia {get; set;}
-    // public List<Transacao> Transacoes {get; set;} = new();
+    public List<Transacao> Transacoes {get; set;} = new();
     // public List<Emprestimo> Emprestimos {get; set;} = new();
     // public List<Cartao> Cartoes {get; set;} = new();
 
