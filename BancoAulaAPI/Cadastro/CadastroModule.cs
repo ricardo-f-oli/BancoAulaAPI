@@ -1,6 +1,7 @@
+using BancoAula.Api.Modules.Cadastro.Repositories;
 public static class CadastroModule
 {
-    public static void AddCadastroModule(this IServiceCollection services)
+    public static IServiceCollection AddCadastroModule(this IServiceCollection services)
     {
         
         services.AddScoped<IAgenciaRepository, AgenciaRepository>();
