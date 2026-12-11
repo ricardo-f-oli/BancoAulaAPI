@@ -1,3 +1,4 @@
+using BancoAula.Api.Modules.Cadastro.Repositories;
 public static class CadastroModule
 {
     public static IServiceCollection AddCadastroModule(this IServiceCollection services)

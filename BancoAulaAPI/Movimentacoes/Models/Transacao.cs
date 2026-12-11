@@ -2,14 +2,14 @@ public class Transacao
 {
     protected Transacao() {}
 
-    public Transacao(Conta conta, string descricao, TipoTransacao tipo, decimal valor, DateTime dataHora, int contaId)
+    public Transacao(Conta conta, TipoTransacao tipo, decimal valor, DateTime dataHora, int contaId,  string descricao)
     {
         Conta = conta;
-        Descricao = descricao;
         Tipo = tipo;
         Valor = valor;
         DataHora = dataHora;
         ContaId = contaId;
+        Descricao = descricao;
     }
     public int Id {get; set;}
     public string Descricao {get; set;}
